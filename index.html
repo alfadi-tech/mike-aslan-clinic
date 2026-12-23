@@ -1,1248 +1,1341 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>عيادة الدكتور مايكل جورج أصلان لطب الأسنان | Dr. Michael George Aslan</title>
-    <meta name="theme-color" content="#4B4358">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="د. مايكل أصلان">
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon.png">
-    <style>
-        :root {
-            --primary: #4B4358;
-            --primary-dark: #363040;
-            --secondary: #839791;
-            --accent: #D4AF37;
-            --bg-light: #F3F4F4;
-            --white: #FFFFFF;
-            --text-dark: #2C2833;
-            --text-muted: #6E6A75;
-            --success: #25D366;
-            --danger: #E53935;
-            --shadow: 0 4px 15px rgba(75, 67, 88, 0.12);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            padding-bottom: 85px;
-            line-height: 1.6;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: var(--white);
-            padding: 25px 20px 38px;
-            text-align: center;
-            border-bottom-left-radius: 30px;
-            border-bottom-right-radius: 30px;
-            box-shadow: var(--shadow);
-            position: relative;
-        }
-
-        .logo-container {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .tooth-svg {
-            width: 65px;
-            height: 65px;
-            margin-bottom: 5px;
-        }
-
-        .clinic-title-ar {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 2px;
-        }
-
-        .clinic-title-en {
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: 0.4px;
-            color: #E2DFEA;
-        }
-
-        .clinic-subtitle-en {
-            font-size: 0.8rem;
-            letter-spacing: 3px;
-            color: var(--secondary);
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .slogan {
-            font-size: 0.92rem;
-            color: #E2DFEA;
-            font-style: italic;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 5px 15px;
-            border-radius: 20px;
-            display: inline-block;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease-in-out;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .card {
-            background: var(--white);
-            border-radius: 18px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow);
-            border-top: 4px solid var(--secondary);
-        }
-
-        .section-title {
-            color: var(--primary);
-            font-size: 1.15rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #EEE;
-            padding-bottom: 8px;
-        }
-
-        .quick-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: -25px;
-            margin-bottom: 14px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .action-btn {
-            background: var(--white);
-            color: var(--primary);
-            border: none;
-            padding: 14px 10px;
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            font-weight: bold;
-            font-size: 0.92rem;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            transition: transform 0.2s;
-            text-decoration: none;
-        }
-
-        .action-btn:active {
-            transform: scale(0.96);
-        }
-
-        .action-btn.whatsapp {
-            background: var(--success);
-            color: var(--white);
-        }
-
-        /* Platform Download Banner */
-        .install-card {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow);
-            border: 1px solid #E2DFE8;
-            text-align: center;
-        }
-
-        .install-title {
-            font-size: 0.92rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .install-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .btn-platform {
-            padding: 10px 8px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-decoration: none;
-        }
-
-        .btn-android {
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        .btn-ios {
-            background: var(--secondary);
-            color: var(--white);
-        }
-
-        /* Services Grid */
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .service-item {
-            background: var(--bg-light);
-            padding: 15px 12px;
-            border-radius: 14px;
-            text-align: center;
-            border: 1px solid #E5E3EA;
-        }
-
-        .service-icon {
-            font-size: 1.8rem;
-            margin-bottom: 6px;
-            display: block;
-        }
-
-        .service-name {
-            font-weight: bold;
-            color: var(--primary);
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-
-        .service-desc {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        /* Before & After Slider */
-        .ba-card {
-            background: var(--bg-light);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 18px;
-            border: 1px solid #E2DFE8;
-        }
-
-        .ba-title {
-            font-weight: bold;
-            color: var(--primary);
-            margin-bottom: 10px;
-            font-size: 1rem;
-        }
-
-        .ba-container {
-            position: relative;
-            width: 100%;
-            height: 220px;
-            border-radius: 12px;
-            overflow: hidden;
-            user-select: none;
-            background: #DDD;
-        }
-
-        .ba-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .ba-before-wrapper {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 50%;
-            height: 100%;
-            overflow: hidden;
-            border-right: 3px solid var(--white);
-            z-index: 2;
-        }
-
-        .ba-before-wrapper .ba-img {
-            width: 100vw;
-            max-width: 530px;
-        }
-
-        .ba-badge {
-            position: absolute;
-            top: 10px;
-            padding: 3px 10px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: bold;
-            color: var(--white);
-            z-index: 3;
-        }
-
-        .badge-before {
-            left: 10px;
-            background: rgba(75, 67, 88, 0.85);
-        }
-
-        .badge-after {
-            right: 10px;
-            background: rgba(37, 211, 102, 0.9);
-        }
-
-        .ba-slider {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            cursor: ew-resize;
-            z-index: 4;
-        }
-
-        .ba-handle {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 34px;
-            height: 34px;
-            background: var(--white);
-            color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 0.85rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        .ba-hint {
-            text-align: center;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
-
-        /* Forms */
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            color: var(--primary);
-            font-size: 0.9rem;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid #DCD9E2;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            background: #FAFAFC;
-            transition: border-color 0.2s;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: var(--white);
-        }
-
-        .btn-primary {
-            width: 100%;
-            background: var(--primary);
-            color: var(--white);
-            border: none;
-            padding: 13px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 8px;
-            text-decoration: none;
-        }
-
-        .btn-whatsapp {
-            background: var(--success);
-        }
-
-        /* Working Hours */
-        .hours-box {
-            background: linear-gradient(135deg, rgba(75, 67, 88, 0.06) 0%, rgba(131, 151, 145, 0.12) 100%);
-            border-radius: 14px;
-            padding: 14px;
-            border-right: 4px solid var(--primary);
-            margin-bottom: 15px;
-        }
-
-        .hours-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 6px 0;
-            font-size: 0.92rem;
-        }
-
-        .hours-row:first-child {
-            border-bottom: 1px dashed #CCC;
-        }
-
-        .time-badge {
-            background: var(--primary);
-            color: var(--white);
-            padding: 3px 10px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: bold;
-        }
-
-        /* Contact List */
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid #F0EFF4;
-        }
-
-        .contact-item:last-child {
-            border-bottom: none;
-        }
-
-        .contact-icon {
-            width: 42px;
-            height: 42px;
-            background: rgba(131, 151, 145, 0.15);
-            color: var(--primary);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-
-        .contact-info strong {
-            display: block;
-            color: var(--primary);
-            font-size: 0.95rem;
-        }
-
-        .contact-info span, .contact-info a {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-decoration: none;
-        }
-
-        .ltr-num {
-            direction: ltr;
-            unicode-bidi: isolate;
-            display: inline-block;
-        }
-
-        /* Admin / Patient Records */
-        .patient-card {
-            background: var(--bg-light);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
-            border-right: 4px solid var(--primary);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .source-badge {
-            display: inline-block;
-            background: rgba(131, 151, 145, 0.2);
-            color: var(--primary);
-            font-size: 0.72rem;
-            padding: 2px 7px;
-            border-radius: 6px;
-            font-weight: bold;
-            margin-right: 5px;
-        }
-
-        .delete-btn {
-            background: var(--danger);
-            color: white;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        /* Modals */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-box {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 22px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-        }
-
-        .modal-box h3 {
-            color: var(--primary);
-            margin-bottom: 12px;
-        }
-
-        .ios-steps {
-            text-align: right;
-            font-size: 0.9rem;
-            color: var(--text-dark);
-            background: var(--bg-light);
-            padding: 12px;
-            border-radius: 12px;
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-
-        /* Bottom Navigation Bar */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--white);
-            display: flex;
-            justify-content: space-around;
-            padding: 9px 2px;
-            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
-            z-index: 100;
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-        }
-
-        .nav-item {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-            gap: 3px;
-            flex: 1;
-        }
-
-        .nav-item.active {
-            color: var(--primary);
-        }
-
-        .nav-item .nav-icon {
-            font-size: 1.25rem;
-        }
-
-        .footer-credit {
-            text-align: center;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-top: 20px;
-            padding-bottom: 10px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>عيادة الدكتور مايكل جورج أصلان لطب الأسنان | Dr. Michael George Aslan</title>
+  <meta name="description" content="عيادة الدكتور مايكل جورج أصلان لطب وتجميل الأسنان - حلب العزيزية. احجز موعدك الآن وتواصل معنا مباشرة." />
+  <meta name="theme-color" content="#322C3E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="د. مايكل أصلان" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <style>
+    :root {
+      --primary: #322C3E;
+      --primary-light: #473F57;
+      --accent: #7A8B82;
+      --accent-dark: #5F6E66;
+      --bg: #F4F5F3;
+      --card: #FFFFFF;
+      --text: #242129;
+      --muted: #686470;
+      --border: #E2E4E1;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DA851;
+      --sms: #1E6BB8;
+      --sms-dark: #155291;
+      --gold: #C8A24E;
+      --danger: #D9534F;
+      --success: #2E8B57;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 20px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 20px rgba(50, 44, 62, 0.22);
+      position: relative;
+    }
+
+    .logo-circle {
+      width: 66px;
+      height: 66px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-circle svg {
+      width: 38px;
+      height: 38px;
+      fill: #fff;
+    }
+
+    .app-header h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      letter-spacing: 0.2px;
+    }
+
+    .app-header .en-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #D7DDD9;
+      letter-spacing: 0.4px;
+    }
+
+    .app-header .sub-en {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      color: #B4BDB8;
+      margin-top: 2px;
+    }
+
+    .tagline-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(122, 139, 130, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: #F0F3F1;
+    }
+
+    /* Container */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: -18px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-book-top {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-wa-top {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    /* Install Banner */
+    .install-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .install-card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .install-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-install {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .btn-android {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-ios {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Cards & Sections */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .service-item {
+      background: #F9FAF9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .service-icon {
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+
+    .service-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .service-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #D2D5D0;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      background: #FAFBF9;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .info-note {
+      background: #EEF3F0;
+      border-right: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #36413B;
+      margin-bottom: 12px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-wa-submit {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-sms-submit {
+      background: var(--sms);
+      color: #fff;
+    }
+
+    .btn-primary-submit {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Before & After */
+    .ba-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #FAFBF9;
+    }
+
+    .ba-title {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .ba-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ba-box {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #E7E9E6;
+      aspect-ratio: 4/3;
+    }
+
+    .ba-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ba-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(50, 44, 62, 0.85);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    /* Contact */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .phone-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .contact-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Admin Records */
+    .record-card {
+      background: #FAFBF9;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .record-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .record-name {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .badge-source {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      background: #E3EAE6;
+      color: var(--primary);
+    }
+
+    .badge-confirmed {
+      background: #D8F3E3;
+      color: #186A3B;
+    }
+
+    .record-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .confirm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .confirm-bar select {
+      flex: 1;
+      min-width: 135px;
+      padding: 7px 8px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 8px;
+      z-index: 100;
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item span.icon {
+      font-size: 1.2rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 18px;
+      text-align: right;
+    }
+
+    .modal-box h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .modal-box ol {
+      padding-right: 20px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .modal-box li {
+      margin-bottom: 6px;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo-container">
-            <svg class="tooth-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M28 20C18 20 12 30 14 44C16 58 24 82 32 82C38 82 41 64 50 64C59 64 62 82 68 82C76 82 84 58 86 44C88 30 82 20 72 20C64 20 57 25 50 25C43 25 36 20 28 20Z" stroke="#839791" stroke-width="5" fill="rgba(255,255,255,0.08)"/>
-                <path d="M26 32C34 28 42 31 50 31" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-            <div class="clinic-title-ar">عيادة الدكتور مايكل جورج أصلان</div>
-            <div class="clinic-title-en">Dr. Michael George Aslan</div>
-            <div class="clinic-subtitle-en">Dental Clinic</div>
-        </div>
-        <div class="slogan">Because We create your Smile — لأننا نصنع ابتسامتك</div>
-    </header>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-circle">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M21 10c-6.5 0-11 4.8-11 11.5 0 6.2 3.1 11.4 5.2 17.5 1.8 5.2 2.5 13 6.2 13 2.9 0 4.1-4.6 5.6-9.5 1.1-3.5 2.4-5.5 5-5.5s3.9 2 5 5.5c1.5 4.9 2.7 9.5 5.6 9.5 3.7 0 4.4-7.8 6.2-13 2.1-6.1 5.2-11.3 5.2-17.5C54 14.8 49.5 10 43 10c-4.3 0-7.5 2.2-11 2.2S25.3 10 21 10z"/>
+      </svg>
+    </div>
+    <h1>عيادة الدكتور مايكل جورج أصلان</h1>
+    <div class="en-title">Dr. Michael George Aslan</div>
+    <div class="sub-en">DENTAL CLINIC</div>
+    <div class="tagline-pill">Because We create your Smile — لأننا نصنع ابتسامتك</div>
+  </header>
 
-    <div class="container">
-        <!-- Quick Actions -->
-        <div class="quick-actions">
-            <button class="action-btn" onclick="switchTab('booking')">
-                <span style="font-size: 1.35rem;">📅</span>
-                <span>احجز موعدك الآن</span>
+  <main class="container">
+    <!-- Top Quick Actions -->
+    <div class="quick-actions">
+      <button class="btn-action btn-book-top" onclick="switchTab('book')">
+        <span>📅</span>
+        <span>احجز موعدك الآن</span>
+      </button>
+      <button class="btn-action btn-wa-top" onclick="openDirectWhatsApp()">
+        <span>💬</span>
+        <span>تواصل واتساب</span>
+      </button>
+    </div>
+
+    <!-- Dual Platform Install Banner -->
+    <div class="install-card">
+      <div class="install-card-title">📲 حمّل وثبّت تطبيق العيادة على هاتفك</div>
+      <div class="install-btns">
+        <a class="btn-install btn-android" href="https://drive.google.com/file/d/1eXQa8A5d_bb-izIhSY-pyOiaNgPJrTU9/view?usp=drivesdk" target="_blank" rel="noopener">
+          <span>📥</span>
+          <span>تحميل للأندرويد (APK)</span>
+        </a>
+        <button class="btn-install btn-ios" onclick="openIosModal()">
+          <span>🍏</span>
+          <span>تثبيت للآيفون (iOS)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="tab-section active">
+      <div class="card">
+        <div class="card-title">🦷 أهلاً بكم في عيادة د. مايكل جورج أصلان</div>
+        <p style="font-size: 0.88rem; color: var(--muted);">
+          نقدم لكم أحدث تقنيات طب وتجميل الأسنان في حلب بأعلى معايير التعقيم والدقة الطبية، لنمنحكم ابتسامة صحية ومشرقة تدوم طويلاً.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✨ خدماتنا الطبية والتجميلية</div>
+        <div class="services-grid">
+          <div class="service-item">
+            <div class="service-icon">💎</div>
+            <div class="service-name">تجميل الأسنان</div>
+            <div class="service-desc">ابتسامة هوليوود، فينير، وتبييض بالليزر</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">🔩</div>
+            <div class="service-name">زراعة الأسنان</div>
+            <div class="service-desc">تعويض الأسنان المفقودة بأحدث الغرسات</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">🩺</div>
+            <div class="service-name">علاج الجذور</div>
+            <div class="service-desc">سحب عصب دقيق بدون ألم بأجهزة حديثة</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">😁</div>
+            <div class="service-name">تقويم الأسنان</div>
+            <div class="service-desc">تقويم شفاف ومعدني لتناسق الابتسامة</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">👑</div>
+            <div class="service-name">التركيبات الثابتة</div>
+            <div class="service-desc">تيجان وجسور الزيركون والبورسلان</div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon">🧼</div>
+            <div class="service-name">تنظيف اللثة</div>
+            <div class="service-desc">إزالة التكلسات وتلميع الأسنان</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🕒 أوقات الدوام الرسمي والعنوان</div>
+        <p style="font-size: 0.86rem; margin-bottom: 6px;">
+          <strong>فترة الظهيرة:</strong> من الساعة 12:00 حتى 3:00 ظهراً
+        </p>
+        <p style="font-size: 0.86rem; margin-bottom: 6px;">
+          <strong>فترة المساء:</strong> من الساعة 5:00 حتى 8:00 مساءً
+        </p>
+        <p style="font-size: 0.86rem; color: var(--muted);">
+          📍 <strong>العنوان:</strong> حلب – العزيزية – ساحة العزيزية – مقابل مكتبة دار الكتاب – بناء الخياط – طابق 1
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: BEFORE & AFTER -->
+    <section id="tab-gallery" class="tab-section">
+      <div class="card">
+        <div class="card-title">✨ نتائج الحالات (قبل وبعد)</div>
+        <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 12px;">
+          نماذج من حالات تجميل وتبييض وعلاج الأسنان المنجزة في عيادة الدكتور مايكل جورج أصلان.
+        </p>
+        <div id="gallery-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BOOKING (PATIENT VIEW - NO SLOT COUNTS SHOWN) -->
+    <section id="tab-book" class="tab-section">
+      <div class="card">
+        <div class="card-title">📅 احجز موعدك في العيادة</div>
+        <div class="info-note">
+          ملاحظة: اختر الفترة المناسبة لك (ظهراً أو مساءً)، وبعد إرسال طلبك ستقوم سكرتارية العيادة بالرد عليك وتحديد الساعة الدقيقة لموعدك.
+        </div>
+
+        <div class="form-group">
+          <label for="patient-name">الاسم الكامل للمراجع *</label>
+          <input type="text" id="patient-name" placeholder="مثال: فادي حلاق" />
+        </div>
+
+        <div class="form-group">
+          <label for="patient-phone">رقم الهاتف للتواصل *</label>
+          <input type="tel" id="patient-phone" placeholder="مثال: 09XXXXXXXX" dir="ltr" style="text-align: right;" />
+        </div>
+
+        <div class="form-group">
+          <label for="patient-service">الخدمة أو الإجراء المطلوب</label>
+          <select id="patient-service">
+            <option value="فحص واستشارة عامة">فحص واستشارة عامة</option>
+            <option value="تجميل وتبييض الأسنان">تجميل وتبييض الأسنان</option>
+            <option value="علاج ألم أو سحب عصب">علاج ألم أو سحب عصب</option>
+            <option value="زراعة أو تركيبات أسنان">زراعة أو تركيبات أسنان</option>
+            <option value="تقويم أسنان">تقويم أسنان</option>
+            <option value="تنظيف لثة وإزالة تكلسات">تنظيف لثة وإزالة تكلسات</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patient-date">التاريخ المفضل *</label>
+            <input type="date" id="patient-date" />
+          </div>
+          <div class="form-group">
+            <label for="patient-period">الفترة المفضلة</label>
+            <select id="patient-period">
+              <option value="فترة الظهيرة (12:00 – 3:00)">ظهراً (12:00 – 3:00)</option>
+              <option value="فترة المساء (5:00 – 8:00)">مساءً (5:00 – 8:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="clinic-target">إرسال الطلب إلى رقم العيادة</label>
+          <select id="clinic-target">
+            <option value="0999020579">رقم العيادة الأساسي (0999020579)</option>
+            <option value="0968134368">رقم العيادة الثاني (0968134368)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="patient-notes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="patient-notes" rows="2" placeholder="أي تفاصيل تود إعلام الطبيب بها..."></textarea>
+        </div>
+
+        <button class="btn-submit btn-wa-submit" onclick="submitPatientBooking('whatsapp')">
+          <span>💬</span>
+          <span>إرسال الحجز عبر واتساب (مع إنترنت)</span>
+        </button>
+
+        <button class="btn-submit btn-sms-submit" onclick="submitPatientBooking('sms')">
+          <span>✉️</span>
+          <span>إرسال الحجز عبر رسالة نصية SMS (بدون إنترنت)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONTACT -->
+    <section id="tab-contact" class="tab-section">
+      <div class="card">
+        <div class="card-title">📞 أرقام التواصل والحجز المباشر</div>
+        <div class="contact-row">
+          <div>
+            <div style="font-size: 0.78rem; color: var(--muted);">الرقم الأول (اتصال / واتساب / SMS)</div>
+            <div class="phone-ltr">0999020579</div>
+          </div>
+          <div class="contact-btns">
+            <a class="mini-btn" style="background: var(--primary);" href="tel:0999020579">اتصال</a>
+            <a class="mini-btn" style="background: var(--whatsapp);" href="https://wa.me/963999020579" target="_blank" rel="noopener">واتساب</a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div>
+            <div style="font-size: 0.78rem; color: var(--muted);">الرقم الثاني (اتصال / واتساب / SMS)</div>
+            <div class="phone-ltr">0968134368</div>
+          </div>
+          <div class="contact-btns">
+            <a class="mini-btn" style="background: var(--primary);" href="tel:0968134368">اتصال</a>
+            <a class="mini-btn" style="background: var(--whatsapp);" href="https://wa.me/963968134368" target="_blank" rel="noopener">واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📍 الموقع وأوقات العمل</div>
+        <p style="font-size: 0.88rem; margin-bottom: 8px;">
+          <strong>العنوان:</strong> حلب – العزيزية – ساحة العزيزية – مقابل مكتبة دار الكتاب – بناء الخياط – طابق 1
+        </p>
+        <p style="font-size: 0.88rem; margin-bottom: 4px;">
+          <strong>فترة الظهيرة:</strong> 12:00 ظهراً حتى 3:00 ظهراً
+        </p>
+        <p style="font-size: 0.88rem;">
+          <strong>فترة المساء:</strong> 5:00 مساءً حتى 8:00 مساءً
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 5: ADMIN (SECRETARY / DOCTOR ONLY) -->
+    <section id="tab-admin" class="tab-section">
+      <!-- Login Box -->
+      <div id="admin-login-box" class="card">
+        <div class="card-title">🔒 لوحة إدارة العيادة والاستقبال</div>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+          هذا القسم مخصص لسكرتارية وإدارة العيادة لتثبيت ساعات المواعيد الدقيقة وإرسال التأكيدات للمراجعين.
+        </p>
+        <div class="form-group">
+          <label for="admin-pin">رمز الدخول</label>
+          <input type="password" id="admin-pin" placeholder="أدخل رمز الدخول" inputmode="numeric" />
+        </div>
+        <button class="btn-submit btn-primary-submit" onclick="loginAdmin()">دخول الإدارة</button>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="admin-dashboard" style="display: none;">
+        <!-- Quick Reception Booking with 30-min Slots & Admin-Only Counts -->
+        <div class="card">
+          <div class="card-title">➕ تسجيل وتثبيت موعد (الاستقبال)</div>
+          <div class="form-group">
+            <label for="adm-name">اسم المراجع *</label>
+            <input type="text" id="adm-name" placeholder="أدخل اسم المراجع..." />
+          </div>
+          <div class="form-group">
+            <label for="adm-phone">رقم الهاتف *</label>
+            <input type="tel" id="adm-phone" placeholder="مثال: 09XXXXXXXX" dir="ltr" style="text-align: right;" />
+          </div>
+          <div class="form-group">
+            <label for="adm-service">الخدمة / الإجراء</label>
+            <select id="adm-service">
+              <option value="فحص واستشارة عامة">فحص واستشارة عامة</option>
+              <option value="تجميل وتبييض الأسنان">تجميل وتبييض الأسنان</option>
+              <option value="علاج ألم أو سحب عصب">علاج ألم أو سحب عصب</option>
+              <option value="زراعة أو تركيبات أسنان">زراعة أو تركيبات أسنان</option>
+              <option value="تقويم أسنان">تقويم أسنان</option>
+              <option value="تنظيف لثة وإزالة تكلسات">تنظيف لثة وإزالة تكلسات</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-date">تاريخ الموعد *</label>
+              <input type="date" id="adm-date" onchange="updateAdminSlotSelect()" />
+            </div>
+            <div class="form-group">
+              <label for="adm-slot">الساعة الدقيقة (كل نصف ساعة)</label>
+              <select id="adm-slot"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adm-source">مصدر الحجز / ملاحظات</label>
+            <input type="text" id="adm-source" placeholder="مثال: واتساب / SMS / اتصال هاتفي" />
+          </div>
+
+          <button class="btn-submit btn-primary-submit" onclick="saveAdminAppointment('none')">
+            <span>💾</span>
+            <span>حفظ الموعد في السجل</span>
+          </button>
+          <div class="form-row">
+            <button class="btn-submit btn-wa-submit" style="font-size: 0.82rem; padding: 11px 8px;" onclick="saveAdminAppointment('whatsapp')">
+              <span>💬</span>
+              <span>حفظ وتأكيد واتساب</span>
             </button>
-            <button class="action-btn whatsapp" onclick="openWhatsAppModal()">
-                <span style="font-size: 1.35rem;">💬</span>
-                <span>تواصل واتساب</span>
+            <button class="btn-submit btn-sms-submit" style="font-size: 0.82rem; padding: 11px 8px;" onclick="saveAdminAppointment('sms')">
+              <span>✉️</span>
+              <span>حفظ وتأكيد SMS</span>
             </button>
+          </div>
         </div>
 
-        <!-- Dual Platform Download / Install Box -->
-        <div class="install-card">
-            <div class="install-title">📲 حمّل وثبّت تطبيق العيادة على هاتفك</div>
-            <div class="install-grid">
-                <a href="https://drive.google.com/file/d/1eXQa8A5d_bb-izIhSY-pyOiaNgPJrTU9/view?usp=drivesdk" target="_blank" class="btn-platform btn-android">
-                    <span>🤖</span> تحميل للأندرويد (APK)
-                </a>
-                <button onclick="openIosModal()" class="btn-platform btn-ios">
-                    <span>🍏</span> تثبيت للآيفون (iOS)
-                </button>
-            </div>
+        <!-- Records List -->
+        <div class="card">
+          <div class="card-title" style="justify-content: space-between;">
+            <span>📋 سجل المواعيد والمراجعين</span>
+            <button class="mini-btn" style="background: var(--accent);" onclick="exportCSV()">تصدير Excel</button>
+          </div>
+          <div class="form-group">
+            <input type="text" id="search-records" placeholder="بحث بالاسم أو الرقم أو التاريخ..." oninput="renderAdminRecords()" />
+          </div>
+          <div id="admin-records-list"></div>
         </div>
 
-        <!-- TAB 1: HOME & SERVICES -->
-        <div id="home" class="tab-content active">
-            <div class="card">
-                <h2 class="section-title">🦷 أهلاً بكم في عيادة د. مايكل جورج أصلان</h2>
-                <p style="font-size: 0.94rem; color: var(--text-dark);">
-                    نقدم لكم أحدث تقنيات طب وتجميل الأسنان في حلب بأعلى معايير التعقيم والدقة الطبية، لنمنحكم ابتسامة صحية ومشرقة تدوم طويلاً.
-                </p>
-            </div>
-
-            <div class="card">
-                <h2 class="section-title">✨ خدماتنا الطبية والتجميلية</h2>
-                <div class="services-grid">
-                    <div class="service-item">
-                        <span class="service-icon">💎</span>
-                        <div class="service-name">تجميل الأسنان</div>
-                        <div class="service-desc">ابتسامة هوليود، فينير، وتبييض بالليزر</div>
-                    </div>
-                    <div class="service-item">
-                        <span class="service-icon">🔩</span>
-                        <div class="service-name">زراعة الأسنان</div>
-                        <div class="service-desc">تعويض الأسنان المفقودة بأحدث الغرسات</div>
-                    </div>
-                    <div class="service-item">
-                        <span class="service-icon">🛡️</span>
-                        <div class="service-name">المداواة وعلاج الجذور</div>
-                        <div class="service-desc">حشوات تجميلية وسحب عصب بدون ألم</div>
-                    </div>
-                    <div class="service-item">
-                        <span class="service-icon">😁</span>
-                        <div class="service-name">تقويم الأسنان</div>
-                        <div class="service-desc">تقويم شفاف ومعدني لتناسق الأسنان</div>
-                    </div>
-                    <div class="service-item">
-                        <span class="service-icon">👑</span>
-                        <div class="service-name">التعويضات الثابتة</div>
-                        <div class="service-desc">تيجان وجسور الزيركون والبورسلان</div>
-                    </div>
-                    <div class="service-item">
-                        <span class="service-icon">🧼</span>
-                        <div class="service-name">تنظيف اللثة</div>
-                        <div class="service-desc">إزالة التكلسات وتلميع الأسنان</div>
-                    </div>
-                </div>
-            </div>
+        <!-- Add Before & After Case -->
+        <div class="card">
+          <div class="card-title">📸 إضافة حالة جديدة (قبل وبعد)</div>
+          <div class="form-group">
+            <label for="ba-case-title">عنوان الحالة</label>
+            <input type="text" id="ba-case-title" placeholder="مثال: تبييض أسنان بالليزر" />
+          </div>
+          <div class="form-group">
+            <label for="ba-before-file">صورة (قبل العلاج)</label>
+            <input type="file" id="ba-before-file" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label for="ba-after-file">صورة (بعد العلاج)</label>
+            <input type="file" id="ba-after-file" accept="image/*" />
+          </div>
+          <button class="btn-submit btn-primary-submit" onclick="addBeforeAfterCase()">نشر الحالة في المعرض</button>
         </div>
+      </div>
+    </section>
 
-        <!-- TAB 2: GALLERY (BEFORE & AFTER) -->
-        <div id="gallery" class="tab-content">
-            <div class="card">
-                <h2 class="section-title">✨ معرض الحالات (قبل وبعد)</h2>
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px;">
-                    اسحب المؤشر يميناً ويساراً لمشاهدة نتائج تجميل وتبييض الأسنان في عيادة د. مايكل جورج أصلان:
-                </p>
-                <div id="galleryList"></div>
-            </div>
-        </div>
-
-        <!-- TAB 3: BOOKING -->
-        <div id="booking" class="tab-content">
-            <div class="card">
-                <h2 class="section-title">📅 حجز موعد في العيادة</h2>
-                <form id="bookingForm" onsubmit="submitBooking(event)">
-                    <div class="form-group">
-                        <label>الاسم الكامل للمراجع *</label>
-                        <input type="text" id="patientName" required placeholder="مثال: فادي حلاق">
-                    </div>
-                    <div class="form-group">
-                        <label>رقم الهاتف للتواصل *</label>
-                        <input type="tel" id="patientPhone" required placeholder="مثال: 09XXXXXXXX">
-                    </div>
-                    <div class="form-group">
-                        <label>الخدمة المطلوبة</label>
-                        <select id="serviceType">
-                            <option value="فحص واستشارة عامة">فحص واستشارة عامة</option>
-                            <option value="تجميل وتبييض الأسنان">تجميل وتبييض الأسنان</option>
-                            <option value="حشوة أو علاج عصب">حشوة أو علاج عصب</option>
-                            <option value="زراعة أو تركيبات">زراعة أو تركيبات</option>
-                            <option value="تقويم أسنان">تقويم أسنان</option>
-                            <option value="تنظيف لثة">تنظيف لثة</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>التاريخ المفضل للموعد</label>
-                        <input type="date" id="preferredDate" required>
-                    </div>
-                    <div class="form-group">
-                        <label>الفترة المفضلة</label>
-                        <select id="preferredShift">
-                            <option value="الفترة الظهيرة (1:00 - 2:00 ظهراً)">الفترة الظهيرة (1:00 - 2:00 ظهراً)</option>
-                            <option value="الفترة المسائية (5:00 - 8:00 مساءً)">الفترة المسائية (5:00 - 8:00 مساءً)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>إرسال الحجز إلى رقم العيادة</label>
-                        <select id="whatsappTarget">
-                            <option value="963999020579">&#x200E;0999020579 (الرقم الأساسي)</option>
-                            <option value="963968134368">&#x200E;0968134368 (الرقم الإضافي)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>ملاحظات إضافية (اختياري)</label>
-                        <textarea id="notes" rows="2" placeholder="اذكر أي ألم حالي أو ملاحظة..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary btn-whatsapp">
-                        <span>📲</span> إرسال طلب الحجز عبر واتساب
-                    </button>
-                </form>
-            </div>
-        </div>
-
-        <!-- TAB 4: CONTACT & LOCATION & HOURS -->
-        <div id="contact" class="tab-content">
-            <div class="card">
-                <h2 class="section-title">⏰ أوقات الدوام الرسمي</h2>
-                <div class="hours-box">
-                    <div class="hours-row">
-                        <strong>☀️ فترة الظهيرة:</strong>
-                        <span class="time-badge">1:00 – 2:00 ظهراً</span>
-                    </div>
-                    <div class="hours-row">
-                        <strong>🌙 الفترة المسائية:</strong>
-                        <span class="time-badge">5:00 – 8:00 مساءً</span>
-                    </div>
-                </div>
-
-                <h2 class="section-title">📍 معلومات التواصل والموقع</h2>
-                
-                <div class="contact-item">
-                    <div class="contact-icon">🏥</div>
-                    <div class="contact-info">
-                        <strong>عنوان العيادة</strong>
-                        <span>حلب - العزيزية، فوق أزهار مرجانة، طابق أول</span>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">📱</div>
-                    <div class="contact-info">
-                        <strong>موبايل / واتساب العيادة (الأساسي)</strong>
-                        <a href="tel:0999020579" class="ltr-num">0999020579</a>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">📲</div>
-                    <div class="contact-info">
-                        <strong>موبايل / واتساب العيادة (الإضافي)</strong>
-                        <a href="tel:0968134368" class="ltr-num">0968134368</a>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">☎️</div>
-                    <div class="contact-info">
-                        <strong>الهاتف الأرضي</strong>
-                        <a href="tel:0212115556" class="ltr-num">0212115556 / 57</a>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">📘</div>
-                    <div class="contact-info">
-                        <strong>فيسبوك (Facebook)</strong>
-                        <span>Dr. MIKE ASLAN Clinic</span>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">📸</div>
-                    <div class="contact-info">
-                        <strong>إنستغرام (Instagram)</strong>
-                        <span>Dr. MIKE ASLAN</span>
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
-                    <a href="tel:0999020579" class="btn-primary" style="margin-top:0;">
-                        <span>📞</span> <span class="ltr-num">0999020579</span>
-                    </a>
-                    <a href="tel:0968134368" class="btn-primary" style="margin-top:0; background: var(--secondary);">
-                        <span>📞</span> <span class="ltr-num">0968134368</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 5: CLINIC ADMIN (LOCAL STORAGE) -->
-        <div id="admin" class="tab-content">
-            <div id="adminLogin" class="card">
-                <h2 class="section-title">🔒 لوحة إدارة العيادة</h2>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">
-                    هذا القسم مخصص لإدارة سجلات المراجعين وإضافة صور الحالات (قبل وبعد).
-                </p>
-                <div class="form-group">
-                    <label>رمز الدخول</label>
-                    <input type="password" id="adminPass" placeholder="أدخل رمز الدخول">
-                </div>
-                <button class="btn-primary" onclick="loginAdmin()">دخول الإدارة</button>
-            </div>
-
-            <div id="adminPanel" style="display: none;">
-                <!-- Quick Appointment Entry for Receptionist -->
-                <div class="card">
-                    <h2 class="section-title">➕ تسجيل موعد سريع (الاستقبال)</h2>
-                    <form id="adminBookingForm" onsubmit="addAdminBooking(event)">
-                        <div class="form-group">
-                            <label>اسم المراجع *</label>
-                            <input type="text" id="adminPatientName" required placeholder="أدخل اسم المراجع...">
-                        </div>
-                        <div class="form-group">
-                            <label>رقم الهاتف *</label>
-                            <input type="tel" id="adminPatientPhone" required placeholder="مثال: 09XXXXXXXX">
-                        </div>
-                        <div class="form-group">
-                            <label>الخدمة / الإجراء</label>
-                            <select id="adminServiceType">
-                                <option value="فحص واستشارة عامة">فحص واستشارة عامة</option>
-                                <option value="تجميل وتبييض الأسنان">تجميل وتبييض الأسنان</option>
-                                <option value="حشوة أو علاج عصب">حشوة أو علاج عصب</option>
-                                <option value="زراعة أو تركيبات">زراعة أو تركيبات</option>
-                                <option value="تقويم أسنان">تقويم أسنان</option>
-                                <option value="تنظيف لثة">تنظيف لثة</option>
-                            </select>
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                            <div class="form-group">
-                                <label>تاريخ الموعد *</label>
-                                <input type="date" id="adminPreferredDate" required>
-                            </div>
-                            <div class="form-group">
-                                <label>الفترة</label>
-                                <select id="adminPreferredShift">
-                                    <option value="ظهراً (1:00 - 2:00)">ظهراً (1:00 - 2:00)</option>
-                                    <option value="مساءً (5:00 - 8:00)">مساءً (5:00 - 8:00)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>مصدر الحجز / ملاحظات</label>
-                            <input type="text" id="adminNotes" placeholder="مثال: حجز واتساب / اتصال هاتفي / الساعة 6:00...">
-                        </div>
-                        <button type="submit" class="btn-primary">💾 حفظ الموعد في السجل</button>
-                    </form>
-                </div>
-
-                <!-- Patient Records -->
-                <div class="card">
-                    <h2 class="section-title">📋 سجل المواعيد والمراجعين</h2>
-                    <div style="display: flex; gap: 8px; margin-bottom: 15px;">
-                        <input type="text" id="searchPatient" placeholder="بحث بالاسم أو الرقم أو التاريخ..." onkeyup="renderPatients()" style="margin:0;">
-                        <button onclick="exportCSV()" style="background: var(--secondary); color: white; border: none; padding: 0 15px; border-radius: 12px; font-weight: bold; cursor: pointer;">تصدير</button>
-                    </div>
-                    <div id="patientsList"></div>
-                </div>
-
-                <!-- Add Before/After Case -->
-                <div class="card">
-                    <h2 class="section-title">📸 إضافة حالة جديدة (قبل وبعد)</h2>
-                    <div class="form-group">
-                        <label>عنوان الحالة (مثال: تبييض أسنان بالليزر)</label>
-                        <input type="text" id="caseTitle" placeholder="اكتب وصف الحالة...">
-                    </div>
-                    <div class="form-group">
-                        <label>صورة (قبل العلاج)</label>
-                        <input type="file" id="beforeImgInput" accept="image/*">
-                    </div>
-                    <div class="form-group">
-                        <label>صورة (بعد العلاج)</label>
-                        <input type="file" id="afterImgInput" accept="image/*">
-                    </div>
-                    <button class="btn-primary" onclick="addCase()">➕ نشر الحالة في المعرض</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-credit">
-            تنفيذ وتطوير: <strong>الفادي للتقنيات والتطبيقات</strong> © 2027
-        </div>
+    <div class="footer-credit">
+      تنفيذ وتطوير: الفادي للتقنيات والتطبيقات © 2027
     </div>
+  </main>
 
-    <!-- WhatsApp Selection Modal -->
-    <div id="waModal" class="modal-overlay" onclick="closeModal('waModal')">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <h3>💬 اختر رقم واتساب العيادة</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px;">
-                يرجى اختيار الرقم الذي تود مراسلته عبر واتساب:
-            </p>
-            <a href="https://wa.me/963999020579?text=مرحباً%20عيادة%20الدكتور%20مايكل%20جورج%20أصلان،%20أرغب%20بالاستفسار%20عن%20موعد" target="_blank" class="btn-primary btn-whatsapp" style="margin-bottom: 10px;">
-                <span>📲</span> واتساب <span class="ltr-num">0999020579</span> (الأساسي)
-            </a>
-            <a href="https://wa.me/963968134368?text=مرحباً%20عيادة%20الدكتور%20مايكل%20جورج%20أصلان،%20أرغب%20بالاستفسار%20عن%20موعد" target="_blank" class="btn-primary btn-whatsapp">
-                <span>📲</span> واتساب <span class="ltr-num">0968134368</span> (الإضافي)
-            </a>
-            <button onclick="closeModal('waModal')" style="margin-top: 14px; background: none; border: none; color: var(--text-muted); font-weight: bold; cursor: pointer;">إغلاق</button>
-        </div>
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+      <span class="icon">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" id="nav-gallery" onclick="switchTab('gallery')">
+      <span class="icon">✨</span>
+      <span>قبل وبعد</span>
+    </button>
+    <button class="nav-item" id="nav-book" onclick="switchTab('book')">
+      <span class="icon">📅</span>
+      <span>حجز موعد</span>
+    </button>
+    <button class="nav-item" id="nav-contact" onclick="switchTab('contact')">
+      <span class="icon">📍</span>
+      <span>تواصل</span>
+    </button>
+    <button class="nav-item" id="nav-admin" onclick="switchTab('admin')">
+      <span class="icon">⚙️</span>
+      <span>الإدارة</span>
+    </button>
+  </nav>
+
+  <!-- iOS Install Guide Modal -->
+  <div id="ios-modal" class="modal-backdrop" onclick="closeIosModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3>🍏 تثبيت التطبيق على الآيفون (iOS)</h3>
+      <ol>
+        <li>افتح هذا الرابط في متصفح <strong>Safari</strong> على جهاز الآيفون.</li>
+        <li>اضغط على زر <strong>المشاركة (Share)</strong> ⬆️ في أسفل الشاشة.</li>
+        <li>مرر القائمة للأسفل واختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong>.</li>
+        <li>اضغط على <strong>إضافة (Add)</strong> في أعلى الشاشة، وستظهر أيقونة العيادة فوراً على شاشتك.</li>
+      </ol>
+      <button class="btn-submit btn-primary-submit" onclick="document.getElementById('ios-modal').classList.remove('open')">فهمت، إغلاق</button>
     </div>
+  </div>
 
-    <!-- iOS Installation Guide Modal -->
-    <div id="iosModal" class="modal-overlay" onclick="closeModal('iosModal')">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <h3>🍏 تثبيت التطبيق على الآيفون (iOS)</h3>
-            <div class="ios-steps">
-                <strong>1.</strong> افتح هذا الرابط في متصفح <strong>Safari</strong>.<br>
-                <strong>2.</strong> اضغط على أيقونة <strong>المشاركة</strong> (المربع الذي يخرج منه سهم للأعلى ⬆️) في أسفل الشاشة.<br>
-                <strong>3.</strong> مرر القائمة للأسفل واختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong>.<br>
-                <strong>4.</strong> اضغط <strong>إضافة (Add)</strong> ليظهر التطبيق بأيقونة العيادة على شاشتك.
+  <script>
+    const TIME_SLOTS = [
+      "12:00 ظهراً",
+      "12:30 ظهراً",
+      "1:00 ظهراً",
+      "1:30 ظهراً",
+      "2:00 ظهراً",
+      "2:30 ظهراً",
+      "5:00 مساءً",
+      "5:30 مساءً",
+      "6:00 مساءً",
+      "6:30 مساءً",
+      "7:00 مساءً",
+      "7:30 مساءً"
+    ];
+
+    const STORAGE_KEY_BOOKINGS = "mike_clinic_bookings_v5";
+    const STORAGE_KEY_GALLERY = "mike_clinic_gallery_v5";
+
+    function getTodayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - offset * 60000);
+      return local.toISOString().split("T")[0];
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const today = getTodayISO();
+      document.getElementById("patient-date").value = today;
+      document.getElementById("adm-date").value = today;
+      updateAdminSlotSelect();
+      renderGallery();
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      document.getElementById("nav-" + tabId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDirectWhatsApp() {
+      const msg = encodeURIComponent("مرحباً عيادة الدكتور مايكل جورج أصلان، أرغب بالاستفسار وحجز موعد.");
+      window.open("https://wa.me/963999020579?text=" + msg, "_blank");
+    }
+
+    function openIosModal() {
+      document.getElementById("ios-modal").classList.add("open");
+    }
+
+    function closeIosModal(e) {
+      if (e.target.id === "ios-modal") {
+        document.getElementById("ios-modal").classList.remove("open");
+      }
+    }
+
+    function getBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_BOOKINGS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(list));
+    }
+
+    function formatSyrianPhoneIntl(phone) {
+      let clean = phone.replace(/\D/g, "");
+      if (clean.startsWith("09")) {
+        return "963" + clean.substring(1);
+      }
+      if (clean.startsWith("9") && clean.length === 9) {
+        return "963" + clean;
+      }
+      return clean;
+    }
+
+    // Patient Booking (Never exposes registered counts)
+    function submitPatientBooking(channel) {
+      const name = document.getElementById("patient-name").value.trim();
+      const phone = document.getElementById("patient-phone").value.trim();
+      const service = document.getElementById("patient-service").value;
+      const date = document.getElementById("patient-date").value;
+      const period = document.getElementById("patient-period").value;
+      const targetClinic = document.getElementById("clinic-target").value;
+      const notes = document.getElementById("patient-notes").value.trim();
+
+      if (!name || !phone || !date) {
+        alert("يرجى إدخال الاسم الكامل ورقم الهاتف والتاريخ المفضل.");
+        return;
+      }
+
+      const bookings = getBookings();
+      bookings.unshift({
+        id: Date.now(),
+        name,
+        phone,
+        service,
+        date,
+        period,
+        exactTime: "",
+        source: channel === "sms" ? "طلب ذاتي (SMS)" : "طلب ذاتي (واتساب)",
+        notes
+      });
+      saveBookings(bookings);
+
+      const messageText =
+        `طلب حجز موعد جديد - عيادة د. مايكل جورج أصلان
+` +
+        `الاسم: ${name}
+` +
+        `الهاتف: ${phone}
+` +
+        `الخدمة: ${service}
+` +
+        `التاريخ: ${date}
+` +
+        `الفترة: ${period}` +
+        (notes ? `
+ملاحظات: ${notes}` : "");
+
+      const encodedMsg = encodeURIComponent(messageText);
+
+      if (channel === "whatsapp") {
+        const waNumber = formatSyrianPhoneIntl(targetClinic);
+        window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, "_blank");
+      } else {
+        const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&" : "?";
+        window.location.href = `sms:${targetClinic}${sep}body=${encodedMsg}`;
+      }
+    }
+
+    // Admin Section
+    function loginAdmin() {
+      const pin = document.getElementById("admin-pin").value.trim();
+      if (pin === "1001") {
+        document.getElementById("admin-login-box").style.display = "none";
+        document.getElementById("admin-dashboard").style.display = "block";
+        updateAdminSlotSelect();
+        renderAdminRecords();
+      } else {
+        alert("رمز الدخول غير صحيح.");
+      }
+    }
+
+    // Admin-only slot dropdown showing registered patient count per 30-min slot
+    function updateAdminSlotSelect() {
+      const select = document.getElementById("adm-slot");
+      if (!select) return;
+      const selectedDate = document.getElementById("adm-date").value;
+      const bookings = getBookings();
+
+      select.innerHTML = TIME_SLOTS.map(slot => {
+        const count = bookings.filter(b => b.date === selectedDate && b.exactTime === slot).length;
+        const label = count > 0 ? `${slot} — (${count} مراجع مسجل)` : slot;
+        return `<option value="${slot}">${label}</option>`;
+      }).join("");
+    }
+
+    function saveAdminAppointment(confirmChannel) {
+      const name = document.getElementById("adm-name").value.trim();
+      const phone = document.getElementById("adm-phone").value.trim();
+      const service = document.getElementById("adm-service").value;
+      const date = document.getElementById("adm-date").value;
+      const exactTime = document.getElementById("adm-slot").value;
+      const sourceNote = document.getElementById("adm-source").value.trim() || "استقبال العيادة";
+
+      if (!name || !phone || !date) {
+        alert("يرجى إدخال اسم المراجع ورقم الهاتف وتاريخ الموعد.");
+        return;
+      }
+
+      const period = exactTime.includes("ظهراً") ? "فترة الظهيرة (12:00 – 3:00)" : "فترة المساء (5:00 – 8:00)";
+      const newRecord = {
+        id: Date.now(),
+        name,
+        phone,
+        service,
+        date,
+        period,
+        exactTime,
+        source: sourceNote,
+        notes: ""
+      };
+
+      const bookings = getBookings();
+      bookings.unshift(newRecord);
+      saveBookings(bookings);
+
+      document.getElementById("adm-name").value = "";
+      document.getElementById("adm-phone").value = "";
+      document.getElementById("adm-source").value = "";
+
+      updateAdminSlotSelect();
+      renderAdminRecords();
+
+      if (confirmChannel === "whatsapp" || confirmChannel === "sms") {
+        sendConfirmationMessage(newRecord, confirmChannel);
+      } else {
+        alert(`تم حفظ الموعد بنجاح في تمام الساعة ${exactTime}.`);
+      }
+    }
+
+    function sendConfirmationMessage(record, channel) {
+      const timeStr = record.exactTime || record.period;
+      const replyText =
+        `أهلاً بك أستاذ/ة ${record.name} في عيادة الدكتور مايكل جورج أصلان لطب الأسنان.
+` +
+        `تم تثبيت موعدك ليوم ${record.date} في تمام الساعة ${timeStr} لإجراء (${record.service}).
+` +
+        `العنوان: حلب - العزيزية - مقابل مكتبة دار الكتاب. ننتظركم بكل سرور.`;
+
+      const encoded = encodeURIComponent(replyText);
+
+      if (channel === "whatsapp") {
+        const waPhone = formatSyrianPhoneIntl(record.phone);
+        window.open(`https://wa.me/${waPhone}?text=${encoded}`, "_blank");
+      } else {
+        const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&" : "?";
+        window.location.href = `sms:${record.phone}${sep}body=${encoded}`;
+      }
+    }
+
+    function updateRecordSlotAndConfirm(id, channel) {
+      const bookings = getBookings();
+      const idx = bookings.findIndex(b => b.id === id);
+      if (idx === -1) return;
+
+      const slotSelect = document.getElementById("slot-for-" + id);
+      if (slotSelect) {
+        bookings[idx].exactTime = slotSelect.value;
+        saveBookings(bookings);
+        updateAdminSlotSelect();
+        renderAdminRecords();
+      }
+      sendConfirmationMessage(bookings[idx], channel);
+    }
+
+    function deleteRecord(id) {
+      if (!confirm("هل تريد حذف هذا الموعد من السجل؟")) return;
+      const bookings = getBookings().filter(b => b.id !== id);
+      saveBookings(bookings);
+      updateAdminSlotSelect();
+      renderAdminRecords();
+    }
+
+    function renderAdminRecords() {
+      const container = document.getElementById("admin-records-list");
+      const query = (document.getElementById("search-records").value || "").trim().toLowerCase();
+      const bookings = getBookings().filter(b =>
+        b.name.toLowerCase().includes(query) ||
+        b.phone.toLowerCase().includes(query) ||
+        b.date.includes(query)
+      );
+
+      if (bookings.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:0.86rem; padding:12px 0;">لا توجد مواعيد مسجلة حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => {
+        const isConfirmed = Boolean(b.exactTime);
+        const optionsHtml = TIME_SLOTS.map(slot => {
+          const sel = b.exactTime === slot ? "selected" : "";
+          return `<option value="${slot}" ${sel}>${slot}</option>`;
+        }).join("");
+
+        return `
+          <div class="record-card">
+            <div class="record-header">
+              <span class="record-name">${b.name}</span>
+              <span class="badge-source ${isConfirmed ? 'badge-confirmed' : ''}">
+                ${isConfirmed ? '✅ مثبت: ' + b.exactTime : b.source}
+              </span>
             </div>
-            <button onclick="closeModal('iosModal')" class="btn-primary">فهمت، إغلاق</button>
+            <div class="record-meta">
+              📞 <span class="phone-ltr">${b.phone}</span> | 📅 ${b.date} | 🦷 ${b.service}
+              ${b.notes ? `<br>📝 ${b.notes}` : ''}
+            </div>
+            <div class="confirm-bar">
+              <select id="slot-for-${b.id}">
+                ${optionsHtml}
+              </select>
+              <button class="mini-btn" style="background: var(--whatsapp);" onclick="updateRecordSlotAndConfirm(${b.id}, 'whatsapp')">تأكيد واتساب</button>
+              <button class="mini-btn" style="background: var(--sms);" onclick="updateRecordSlotAndConfirm(${b.id}, 'sms')">تأكيد SMS</button>
+              <button class="mini-btn" style="background: var(--danger);" onclick="deleteRecord(${b.id})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportCSV() {
+      const bookings = getBookings();
+      if (bookings.length === 0) {
+        alert("لا توجد بيانات لتصديرها.");
+        return;
+      }
+      let csv = "﻿الاسم,الهاتف,الخدمة,التاريخ,الفترة,الساعة الدقيقة,المصدر,ملاحظات
+";
+      bookings.forEach(b => {
+        csv += `"${b.name}","${b.phone}","${b.service}","${b.date}","${b.period}","${b.exactTime || 'غير محدد'}","${b.source}","${b.notes || ''}"
+`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `مواعيد_عيادة_د_مايكل_${getTodayISO()}.csv`;
+      link.click();
+    }
+
+    // Before & After Gallery
+    function getGallery() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_GALLERY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveGallery(list) {
+      localStorage.setItem(STORAGE_KEY_GALLERY, JSON.stringify(list));
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addBeforeAfterCase() {
+      const title = document.getElementById("ba-case-title").value.trim();
+      const beforeFile = document.getElementById("ba-before-file").files[0];
+      const afterFile = document.getElementById("ba-after-file").files[0];
+
+      if (!title || !beforeFile || !afterFile) {
+        alert("يرجى إدخال عنوان الحالة واختيار صورتي قبل وبعد العلاج.");
+        return;
+      }
+
+      const beforeImg = await readFileAsDataURL(beforeFile);
+      const afterImg = await readFileAsDataURL(afterFile);
+
+      const list = getGallery();
+      list.unshift({ id: Date.now(), title, beforeImg, afterImg });
+      saveGallery(list);
+
+      document.getElementById("ba-case-title").value = "";
+      document.getElementById("ba-before-file").value = "";
+      document.getElementById("ba-after-file").value = "";
+      renderGallery();
+      alert("تم نشر الحالة في المعرض بنجاح.");
+    }
+
+    function renderGallery() {
+      const container = document.getElementById("gallery-list");
+      const list = getGallery();
+      if (list.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:0.86rem; padding:14px 0;">سيتم إضافة صور الحالات المنجزة قريباً من قِبل إدارة العيادة.</p>`;
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="ba-item">
+          <div class="ba-title">${item.title}</div>
+          <div class="ba-images">
+            <div class="ba-box">
+              <span class="ba-badge">قبل</span>
+              <img src="${item.beforeImg}" alt="قبل العلاج" />
+            </div>
+            <div class="ba-box">
+              <span class="ba-badge">بعد</span>
+              <img src="${item.afterImg}" alt="بعد العلاج" />
+            </div>
+          </div>
         </div>
-    </div>
-
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-        <button class="nav-item active" onclick="switchTab('home', this)">
-            <span class="nav-icon">🏠</span>
-            <span>الرئيسية</span>
-        </button>
-        <button class="nav-item" onclick="switchTab('gallery', this)">
-            <span class="nav-icon">✨</span>
-            <span>قبل وبعد</span>
-        </button>
-        <button class="nav-item" onclick="switchTab('booking', this)">
-            <span class="nav-icon">📅</span>
-            <span>حجز موعد</span>
-        </button>
-        <button class="nav-item" onclick="switchTab('contact', this)">
-            <span class="nav-icon">📍</span>
-            <span>تواصل</span>
-        </button>
-        <button class="nav-item" onclick="switchTab('admin', this)">
-            <span class="nav-icon">⚙️</span>
-            <span>الإدارة</span>
-        </button>
-    </nav>
-
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').catch(() => {});
-        }
-
-        document.getElementById('preferredDate').valueAsDate = new Date();
-        document.getElementById('adminPreferredDate').valueAsDate = new Date();
-
-        function openWhatsAppModal() {
-            document.getElementById('waModal').style.display = 'flex';
-        }
-
-        function openIosModal() {
-            document.getElementById('iosModal').style.display = 'flex';
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-
-        const defaultCases = [
-            {
-                id: 1,
-                title: "ابتسامة هوليود وفينير تجميلي",
-                before: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220"><rect width="400" height="220" fill="#4B4358"/><text x="50%" y="45%" fill="#E2DFEA" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">حالة تجميل الأسنان (قبل)</text><text x="50%" y="62%" fill="#839791" font-family="sans-serif" font-size="14" text-anchor="middle">اصفرار وعدم تناسق في الأسنان الأمامية</text></svg>`),
-                after: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220"><rect width="400" height="220" fill="#839791"/><text x="50%" y="45%" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">حالة تجميل الأسنان (بعد)</text><text x="50%" y="62%" fill="#F5F5F7" font-family="sans-serif" font-size="14" text-anchor="middle">ابتسامة ناصعة ومتناسقة بتقنية الفينير</text></svg>`)
-            },
-            {
-                id: 2,
-                title: "تبييض الأسنان بالليزر الاحترافي",
-                before: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220"><rect width="400" height="220" fill="#363040"/><text x="50%" y="45%" fill="#E2DFEA" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">تبييض الليزر (قبل الجلسة)</text><text x="50%" y="62%" fill="#839791" font-family="sans-serif" font-size="14" text-anchor="middle">تصبغات سطحية وبهتان لون المينا</text></svg>`),
-                after: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220"><rect width="400" height="220" fill="#5D736C"/><text x="50%" y="45%" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">تبييض الليزر (بعد الجلسة)</text><text x="50%" y="62%" fill="#F5F5F7" font-family="sans-serif" font-size="14" text-anchor="middle">تفتيح فوري بمقدار 6 درجات بدون حساسية</text></svg>`)
-            }
-        ];
-
-        function getCases() {
-            const saved = JSON.parse(localStorage.getItem('mike_aslan_cases') || 'null');
-            return saved && saved.length > 0 ? saved : defaultCases;
-        }
-
-        function renderGallery() {
-            const cases = getCases();
-            const container = document.getElementById('galleryList');
-            container.innerHTML = cases.map((c, idx) => `
-                <div class="ba-card">
-                    <div class="ba-title">
-                        <span>🦷 ${c.title}</span>
-                    </div>
-                    <div class="ba-container" id="ba-box-${idx}">
-                        <img src="${c.after}" class="ba-img" alt="بعد">
-                        <span class="ba-badge badge-after">بعد</span>
-                        <div class="ba-before-wrapper" id="ba-wrap-${idx}">
-                            <img src="${c.before}" class="ba-img" alt="قبل">
-                        </div>
-                        <span class="ba-badge badge-before">قبل</span>
-                        <div class="ba-handle" id="ba-handle-${idx}">↔</div>
-                        <input type="range" min="0" max="100" value="50" class="ba-slider" oninput="slideBA(${idx}, this.value)">
-                    </div>
-                    <div class="ba-hint">◀ اسحب للمقارنة بين قبل وبعد ▶</div>
-                </div>
-            `).join('');
-        }
-
-        function slideBA(idx, val) {
-            document.getElementById(`ba-wrap-${idx}`).style.width = val + '%';
-            document.getElementById(`ba-handle-${idx}`).style.left = val + '%';
-        }
-
-        function readFileAsBase64(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        async function addCase() {
-            const title = document.getElementById('caseTitle').value.trim();
-            const beforeFile = document.getElementById('beforeImgInput').files[0];
-            const afterFile = document.getElementById('afterImgInput').files[0];
-
-            if (!title || !beforeFile || !afterFile) {
-                alert('يرجى إدخال عنوان الحالة واختيار صورتي (قبل) و(بعد)!');
-                return;
-            }
-
-            try {
-                const beforeBase64 = await readFileAsBase64(beforeFile);
-                const afterBase64 = await readFileAsBase64(afterFile);
-                const currentCases = getCases();
-                currentCases.unshift({
-                    id: Date.now(),
-                    title,
-                    before: beforeBase64,
-                    after: afterBase64
-                });
-                localStorage.setItem('mike_aslan_cases', JSON.stringify(currentCases));
-                alert('تمت إضافة الحالة بنجاح إلى المعرض!');
-                document.getElementById('caseTitle').value = '';
-                document.getElementById('beforeImgInput').value = '';
-                document.getElementById('afterImgInput').value = '';
-                renderGallery();
-            } catch (err) {
-                alert('حدث خطأ أثناء معالجة الصور، يرجى اختيار صور بحجم أصغر.');
-            }
-        }
-
-        function switchTab(tabId, btnElement) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-
-            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            if (btnElement) {
-                btnElement.classList.add('active');
-            } else {
-                const index = ['home', 'gallery', 'booking', 'contact', 'admin'].indexOf(tabId);
-                if (index >= 0) document.querySelectorAll('.nav-item')[index].classList.add('active');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function submitBooking(e) {
-            e.preventDefault();
-            const name = document.getElementById('patientName').value.trim();
-            const phone = document.getElementById('patientPhone').value.trim();
-            const service = document.getElementById('serviceType').value;
-            const date = document.getElementById('preferredDate').value;
-            const shift = document.getElementById('preferredShift').value;
-            const targetPhone = document.getElementById('whatsappTarget').value;
-            const notes = document.getElementById('notes').value.trim();
-
-            const bookings = JSON.parse(localStorage.getItem('mike_aslan_bookings') || '[]');
-            bookings.unshift({
-                id: Date.now(),
-                name,
-                phone,
-                service,
-                date,
-                shift,
-                source: 'حجز ذاتي',
-                notes
-            });
-            localStorage.setItem('mike_aslan_bookings', JSON.stringify(bookings));
-
-            const msg = `مرحباً عيادة الدكتور مايكل جورج أصلان 🦷\n` +
-                        `أرغب بحجز موعد جديد:\n` +
-                        `👤 الاسم: ${name}\n` +
-                        `📱 الهاتف: ${phone}\n` +
-                        `✨ الخدمة: ${service}\n` +
-                        `📅 التاريخ: ${date}\n` +
-                        `⏰ الفترة: ${shift}\n` +
-                        (notes ? `📝 ملاحظات: ${notes}` : '');
-
-            const waUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`;
-            window.open(waUrl, '_blank');
-            document.getElementById('bookingForm').reset();
-            document.getElementById('preferredDate').valueAsDate = new Date();
-        }
-
-        function addAdminBooking(e) {
-            e.preventDefault();
-            const name = document.getElementById('adminPatientName').value.trim();
-            const phone = document.getElementById('adminPatientPhone').value.trim();
-            const service = document.getElementById('adminServiceType').value;
-            const date = document.getElementById('adminPreferredDate').value;
-            const shift = document.getElementById('adminPreferredShift').value;
-            const notes = document.getElementById('adminNotes').value.trim();
-
-            const bookings = JSON.parse(localStorage.getItem('mike_aslan_bookings') || '[]');
-            bookings.unshift({
-                id: Date.now(),
-                name,
-                phone,
-                service,
-                date,
-                shift,
-                source: 'الاستقبال',
-                notes
-            });
-            localStorage.setItem('mike_aslan_bookings', JSON.stringify(bookings));
-
-            document.getElementById('adminBookingForm').reset();
-            document.getElementById('adminPreferredDate').valueAsDate = new Date();
-            renderPatients();
-            alert('تم تسجيل الموعد في سجل العيادة بنجاح!');
-        }
-
-        function loginAdmin() {
-            const pass = document.getElementById('adminPass').value;
-            if (pass === '1001') {
-                document.getElementById('adminLogin').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                renderPatients();
-            } else {
-                alert('رمز الدخول غير صحيح!');
-            }
-        }
-
-        function renderPatients() {
-            const list = document.getElementById('patientsList');
-            const query = document.getElementById('searchPatient').value.toLowerCase();
-            const bookings = JSON.parse(localStorage.getItem('mike_aslan_bookings') || '[]');
-
-            const filtered = bookings.filter(b =>
-                b.name.toLowerCase().includes(query) ||
-                b.phone.includes(query) ||
-                (b.date && b.date.includes(query))
-            );
-
-            if (filtered.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color:#888; padding:15px;">لا توجد حجوزات مسجلة حالياً.</p>';
-                return;
-            }
-
-            list.innerHTML = filtered.map(b => `
-                <div class="patient-card">
-                    <div>
-                        <div>
-                            <strong style="color:var(--primary);">${b.name}</strong>
-                            ${b.source ? `<span class="source-badge">${b.source}</span>` : ''}
-                        </div>
-                        <div style="font-size:0.85rem; color:#555;">📞 <span class="ltr-num">${b.phone}</span> | 📅 ${b.date}</div>
-                        <div style="font-size:0.82rem; color:#666;">⏰ ${b.shift || ''}</div>
-                        <div style="font-size:0.85rem; color:var(--secondary); font-weight:bold;">${b.service}</div>
-                        ${b.notes ? `<div style="font-size:0.8rem; color:#777;">ملاحظة: ${b.notes}</div>` : ''}
-                    </div>
-                    <button class="delete-btn" onclick="deletePatient(${b.id})">حذف</button>
-                </div>
-            `).join('');
-        }
-
-        function deletePatient(id) {
-            if (!confirm('هل أنت متأكد من حذف هذا السجل؟')) return;
-            let bookings = JSON.parse(localStorage.getItem('mike_aslan_bookings') || '[]');
-            bookings = bookings.filter(b => b.id !== id);
-            localStorage.setItem('mike_aslan_bookings', JSON.stringify(bookings));
-            renderPatients();
-        }
-
-        function exportCSV() {
-            const bookings = JSON.parse(localStorage.getItem('mike_aslan_bookings') || '[]');
-            if (bookings.length === 0) {
-                alert('لا توجد بيانات لتصديرها');
-                return;
-            }
-            let csv = '\uFEFFالاسم,الهاتف,الخدمة,التاريخ,الفترة,المصدر,ملاحظات\n';
-            bookings.forEach(b => {
-                csv += `"${b.name}","${b.phone}","${b.service}","${b.date}","${b.shift || ''}","${b.source || ''}","${b.notes || ''}"\n`;
-            });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = 'Dr_Michael_Aslan_Clinic_Patients.csv';
-            link.click();
-        }
-
-        renderGallery();
-    </script>
+      `).join("");
+    }
+  </script>
 </body>
 </html>
