@@ -1,13 +1,19 @@
 {
-  "name": "عيادة الدكتور مايكل جورج أصلان لطب الأسنان",
+  "name": "عيادة الدكتور مايكل جورج أصلان لطب وتجميل الأسنان",
   "short_name": "د. مايكل أصلان",
-  "description": "التطبيق الرسمي لعيادة الدكتور مايكل جورج أصلان لطب وتجميل الأسنان - حلب",
+  "description": "التطبيق الرسمي لعيادة الدكتور مايكل جورج أصلان لطب وتجميل وزراعة الأسنان - حلب العزيزية",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#53475B",
-  "theme_color": "#53475B",
+  "background_color": "#0f172a",
+  "theme_color": "#1e1b4b",
   "orientation": "portrait",
   "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "icon.png",
       "sizes": "512x512",
