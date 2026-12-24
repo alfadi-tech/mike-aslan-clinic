@@ -477,7 +477,6 @@
 
     <!-- 1. الرئيسية والخدمات -->
     <section id="tab-home" class="tab-section active">
-      <!-- بطاقة تحميل وتثبيت التطبيق للأندرويد والآيفون -->
       <div class="card" style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border: 1.5px solid #c7d2fe;">
         <div class="card-title" style="margin-bottom:8px;">📲 تحميل وتثبيت تطبيق العيادة على هاتفك</div>
         <p style="font-size:0.86rem; color:var(--muted);">
@@ -773,9 +772,9 @@
 
   <script>
     const ADMIN_PIN = '1001';
-    const STORAGE_APPTS = 'mike_clinic_appointments_v8';
-    const STORAGE_GALLERY = 'mike_clinic_gallery_v8';
-    const STORAGE_DOC_PHOTO = 'mike_clinic_doc_photo_v8';
+    const STORAGE_APPTS = 'mike_clinic_appointments_v9';
+    const STORAGE_GALLERY = 'mike_clinic_gallery_v9';
+    const STORAGE_DOC_PHOTO = 'mike_clinic_doc_photo_v9';
 
     const TIME_SLOTS = [
       '12:00 ظهراً',
@@ -879,8 +878,12 @@
 
     function launchSms(phone, text) {
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const smsLink = 'sms:' + phone + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(text);
-      window.location.href = smsLink;
+      const encoded = encodeURIComponent(text);
+      if (isIOS) {
+        window.location.href = 'sms:' + phone + '&body=' + encoded;
+      } else {
+        window.location.href = 'smsto:' + phone + '?body=' + encoded;
+      }
     }
 
     function sendPatientBooking(channel) {
