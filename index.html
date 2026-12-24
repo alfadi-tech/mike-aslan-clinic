@@ -290,6 +290,13 @@
       margin-top: 12px;
     }
 
+    .btn-two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
     .note-box {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -470,6 +477,18 @@
 
     <!-- 1. الرئيسية والخدمات -->
     <section id="tab-home" class="tab-section active">
+      <!-- بطاقة تحميل وتثبيت التطبيق للأندرويد والآيفون -->
+      <div class="card" style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border: 1.5px solid #c7d2fe;">
+        <div class="card-title" style="margin-bottom:8px;">📲 تحميل وتثبيت تطبيق العيادة على هاتفك</div>
+        <p style="font-size:0.86rem; color:var(--muted);">
+          اختر نوع هاتفك لتثبيت التطبيق الرسمي والوصول السريع لحجز المواعيد:
+        </p>
+        <div class="btn-two-cols">
+          <button type="button" class="btn btn-accent" onclick="triggerAndroidInstall()">🤖 للأندرويد (Android)</button>
+          <button type="button" class="btn btn-primary" onclick="openIosModal()">🍎 للآيفون (iOS)</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">🦷 خدمات العيادة التخصصية</div>
         <div class="services-grid">
@@ -526,7 +545,6 @@
         <div class="btn-grid">
           <a href="tel:0999020579" class="btn btn-primary">📞 اتصال مباشر: 0999020579</a>
           <a href="tel:0968134368" class="btn btn-accent">📞 هاتف العيادة: 0968134368</a>
-          <button type="button" class="btn btn-sms" onclick="openIosModal()">🍎 طريقة التثبيت على الآيفون (iOS)</button>
         </div>
       </div>
     </section>
@@ -538,17 +556,17 @@
         <div id="patientBookingForm">
           <div class="form-group">
             <label for="pName">الاسم الكامل للمراجع *</label>
-            <input type="text" id="pName" placeholder="أدخل اسمك الثلاثي" oninput="syncBookingLinks()" />
+            <input type="text" id="pName" placeholder="أدخل اسمك الثلاثي" />
           </div>
 
           <div class="form-group">
             <label for="pPhone">رقم الهاتف للتواصل *</label>
-            <input type="tel" id="pPhone" placeholder="مثال: 09XXXXXXXX" oninput="syncBookingLinks()" />
+            <input type="tel" id="pPhone" placeholder="مثال: 09XXXXXXXX" />
           </div>
 
           <div class="form-group">
             <label for="pService">الخدمة أو الإجراء المطلوب *</label>
-            <select id="pService" onchange="syncBookingLinks()">
+            <select id="pService">
               <option value="فحص واستشارة عامة">فحص واستشارة عامة</option>
               <option value="تجميل الأسنان وابتسامة هوليود">تجميل الأسنان وابتسامة هوليود</option>
               <option value="زراعة الأسنان">زراعة الأسنان</option>
@@ -561,12 +579,12 @@
 
           <div class="form-group">
             <label for="pDate">التاريخ المفضل للموعد *</label>
-            <input type="date" id="pDate" onchange="syncBookingLinks()" />
+            <input type="date" id="pDate" />
           </div>
 
           <div class="form-group">
             <label for="pPeriod">الفترة المفضلة *</label>
-            <select id="pPeriod" onchange="syncBookingLinks()">
+            <select id="pPeriod">
               <option value="فترة الظهيرة (12:00 – 3:00 ظهراً)">فترة الظهيرة (من 12:00 حتى 3:00 ظهراً)</option>
               <option value="فترة المساء (5:00 – 8:00 مساءً)">فترة المساء (من 5:00 حتى 8:00 مساءً)</option>
             </select>
@@ -577,19 +595,19 @@
 
           <div class="form-group">
             <label for="pClinicPhone">إرسال الطلب إلى رقم العيادة:</label>
-            <select id="pClinicPhone" onchange="syncBookingLinks()">
+            <select id="pClinicPhone">
               <option value="0999020579">0999020579 (الرقم الأساسي)</option>
               <option value="0968134368">0968134368 (رقم السكرتارية)</option>
             </select>
           </div>
 
           <div class="btn-grid">
-            <a id="btnSendWa" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" onclick="return handlePatientSend(event, 'whatsapp')">
+            <button type="button" class="btn btn-whatsapp" onclick="sendPatientBooking('whatsapp')">
               📲 إرسال الحجز عبر واتساب (مع إنترنت)
-            </a>
-            <a id="btnSendSms" href="#" class="btn btn-sms" onclick="return handlePatientSend(event, 'sms')">
+            </button>
+            <button type="button" class="btn btn-sms" onclick="sendPatientBooking('sms')">
               ✉️ إرسال الحجز عبر رسالة نصية SMS (بدون إنترنت)
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -619,15 +637,15 @@
           <div class="card-title">➕ تسجيل موعد سريع (الاستقبال)</div>
           <div class="form-group">
             <label for="aName">اسم المراجع *</label>
-            <input type="text" id="aName" placeholder="اسم المراجع" oninput="syncAdminLinks()" />
+            <input type="text" id="aName" placeholder="اسم المراجع" />
           </div>
           <div class="form-group">
             <label for="aPhone">رقم هاتف المراجع *</label>
-            <input type="tel" id="aPhone" placeholder="09XXXXXXXX" oninput="syncAdminLinks()" />
+            <input type="tel" id="aPhone" placeholder="09XXXXXXXX" />
           </div>
           <div class="form-group">
             <label for="aService">الخدمة المطلوبة</label>
-            <select id="aService" onchange="syncAdminLinks()">
+            <select id="aService">
               <option value="فحص واستشارة عامة">فحص واستشارة عامة</option>
               <option value="تجميل الأسنان وابتسامة هوليود">تجميل الأسنان وابتسامة هوليود</option>
               <option value="زراعة الأسنان">زراعة الأسنان</option>
@@ -639,11 +657,11 @@
           </div>
           <div class="form-group">
             <label for="aDate">تاريخ الموعد *</label>
-            <input type="date" id="aDate" onchange="updateAdminSlotCounts(); syncAdminLinks();" />
+            <input type="date" id="aDate" onchange="updateAdminSlotCounts()" />
           </div>
           <div class="form-group">
             <label for="aExactTime">الساعة الدقيقة (فاصل نصف ساعة — خاص بالإدارة فقط) *</label>
-            <select id="aExactTime" onchange="syncAdminLinks()"></select>
+            <select id="aExactTime"></select>
           </div>
           <div class="form-group">
             <label for="aSource">مصدر الحجز / ملاحظات</label>
@@ -651,15 +669,15 @@
           </div>
 
           <div class="btn-grid">
-            <button type="button" class="btn btn-primary" onclick="saveAdminOnly()">
+            <button type="button" class="btn btn-primary" onclick="saveAdminAppointment('none')">
               💾 حفظ الموعد في السجل فقط
             </button>
-            <a id="btnAdminWa" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" onclick="return handleAdminSend(event, 'whatsapp')">
+            <button type="button" class="btn btn-whatsapp" onclick="saveAdminAppointment('whatsapp')">
               ✅ حفظ وتأكيد الموعد عبر واتساب
-            </a>
-            <a id="btnAdminSms" href="#" class="btn btn-sms" onclick="return handleAdminSend(event, 'sms')">
+            </button>
+            <button type="button" class="btn btn-sms" onclick="saveAdminAppointment('sms')">
               ✉️ حفظ وتأكيد الموعد عبر SMS
-            </a>
+            </button>
           </div>
         </div>
 
@@ -705,6 +723,7 @@
 
   </div>
 
+  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="tab-home" onclick="switchTab('tab-home', this)">
       <span class="nav-icon">🏥</span>
@@ -724,6 +743,7 @@
     </button>
   </nav>
 
+  <!-- نافذة تعليمات الآيفون -->
   <div id="iosModal" class="modal-overlay" onclick="closeIosModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <h3 style="color:var(--primary); margin-bottom:10px;">🍎 تثبيت التطبيق على الآيفون (iOS)</h3>
@@ -737,11 +757,25 @@
     </div>
   </div>
 
+  <!-- نافذة تعليمات الأندرويد -->
+  <div id="androidModal" class="modal-overlay" onclick="closeAndroidModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="color:var(--accent); margin-bottom:10px;">🤖 تثبيت التطبيق على الأندرويد (Android)</h3>
+      <ol style="padding-right:20px; font-size:0.92rem; margin-bottom:16px; line-height:1.8;">
+        <li>افتح الرابط في متصفح <strong>Google Chrome</strong>.</li>
+        <li>اضغط على قائمة <strong>الثلاث نقاط (⋮)</strong> في أعلى المتصفح.</li>
+        <li>اختر <strong>«التثبيت وإنشاء اختصار»</strong> أو <strong>«تثبيت التطبيق» (Install app)</strong>.</li>
+        <li>اضغط <strong>«تثبيت» (Install)</strong> وستظهر أيقونة التطبيق على شاشتك الرئيسية.</li>
+      </ol>
+      <button type="button" class="btn btn-accent" onclick="closeAndroidModal()">فهمت ذلك</button>
+    </div>
+  </div>
+
   <script>
     const ADMIN_PIN = '1001';
-    const STORAGE_APPTS = 'mike_clinic_appointments_v7';
-    const STORAGE_GALLERY = 'mike_clinic_gallery_v7';
-    const STORAGE_DOC_PHOTO = 'mike_clinic_doc_photo_v7';
+    const STORAGE_APPTS = 'mike_clinic_appointments_v8';
+    const STORAGE_GALLERY = 'mike_clinic_gallery_v8';
+    const STORAGE_DOC_PHOTO = 'mike_clinic_doc_photo_v8';
 
     const TIME_SLOTS = [
       '12:00 ظهراً',
@@ -805,6 +839,10 @@
       document.getElementById('iosModal').classList.remove('show');
     }
 
+    function closeAndroidModal() {
+      document.getElementById('androidModal').classList.remove('show');
+    }
+
     function getAppointments() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_APPTS)) || [];
@@ -825,52 +863,38 @@
       return clean;
     }
 
-    function buildWaLink(phone, text) {
+    function launchWhatsApp(phone, text) {
       const waNum = formatSyrianPhoneForWa(phone);
-      return 'https://whatsapp.com' + waNum + '&text=' + encodeURIComponent(text);
+      const encoded = encodeURIComponent(text);
+      const deepLink = 'whatsapp://send?phone=' + waNum + '&text=' + encoded;
+      const webLink = 'https://wa.me' + waNum + '?text=' + encoded;
+
+      window.location.href = deepLink;
+      setTimeout(function() {
+        if (!document.hidden) {
+          window.location.href = webLink;
+        }
+      }, 900);
     }
 
-    function buildSmsLink(phone, text) {
+    function launchSms(phone, text) {
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      return 'sms:' + phone + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(text);
+      const smsLink = 'sms:' + phone + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(text);
+      window.location.href = smsLink;
     }
 
-    function syncBookingLinks() {
-      const name = (document.getElementById('pName').value || '').trim();
-      const phone = (document.getElementById('pPhone').value || '').trim();
-      const service = document.getElementById('pService').value;
-      const date = document.getElementById('pDate').value;
-      const period = document.getElementById('pPeriod').value;
-      const clinicPhone = document.getElementById('pClinicPhone').value;
-
-      const msg =
-        'مرحباً عيادة د. مايكل جورج أصلان، أرغب بحجز موعد:\n' +
-        'الاسم: ' + name + '\n' +
-        'الهاتف: ' + phone + '\n' +
-        'الخدمة: ' + service + '\n' +
-        'التاريخ: ' + date + '\n' +
-        'الفترة المفضلة: ' + period;
-
-      const btnWa = document.getElementById('btnSendWa');
-      const btnSms = document.getElementById('btnSendSms');
-      if (btnWa) btnWa.href = buildWaLink(clinicPhone, msg);
-      if (btnSms) btnSms.href = buildSmsLink(clinicPhone, msg);
-    }
-
-    function handlePatientSend(event, channel) {
+    function sendPatientBooking(channel) {
       const name = document.getElementById('pName').value.trim();
       const phone = document.getElementById('pPhone').value.trim();
       const service = document.getElementById('pService').value;
       const date = document.getElementById('pDate').value;
       const period = document.getElementById('pPeriod').value;
+      const clinicPhone = document.getElementById('pClinicPhone').value;
 
       if (!name || !phone || !date) {
-        event.preventDefault();
         alert('يرجى إدخال الاسم الكامل ورقم الهاتف وتاريخ الموعد أولاً.');
-        return false;
+        return;
       }
-
-      syncBookingLinks();
 
       const list = getAppointments();
       list.unshift({
@@ -884,7 +908,20 @@
         confirmed: false
       });
       saveAppointments(list);
-      return true;
+
+      const msg =
+        'مرحباً عيادة د. مايكل جورج أصلان، أرغب بحجز موعد:\n' +
+        'الاسم: ' + name + '\n' +
+        'الهاتف: ' + phone + '\n' +
+        'الخدمة: ' + service + '\n' +
+        'التاريخ: ' + date + '\n' +
+        'الفترة المفضلة: ' + period;
+
+      if (channel === 'whatsapp') {
+        launchWhatsApp(clinicPhone, msg);
+      } else {
+        launchSms(clinicPhone, msg);
+      }
     }
 
     function checkAdminPin() {
@@ -894,7 +931,6 @@
         document.getElementById('adminDashboard').style.display = 'block';
         document.getElementById('aDate').value = getTodayDate();
         updateAdminSlotCounts();
-        syncAdminLinks();
         renderAppointments();
       } else {
         alert('رمز الدخول غير صحيح!');
@@ -927,25 +963,7 @@
       });
     }
 
-    function syncAdminLinks() {
-      const name = (document.getElementById('aName').value || '').trim();
-      const phone = (document.getElementById('aPhone').value || '').trim();
-      const service = document.getElementById('aService').value;
-      const date = document.getElementById('aDate').value;
-      const exactTime = document.getElementById('aExactTime').value;
-
-      const confirmMsg =
-        'أهلاً بك أستاذ/ة ' + name + ' في عيادة الدكتور مايكل جورج أصلان لطب الأسنان.\n' +
-        'تم تثبيت موعدك ليوم ' + date + ' في تمام الساعة ' + exactTime + ' لإجراء (' + service + ').\n' +
-        'ننتظركم بكل سرور.';
-
-      const btnWa = document.getElementById('btnAdminWa');
-      const btnSms = document.getElementById('btnAdminSms');
-      if (btnWa) btnWa.href = buildWaLink(phone, confirmMsg);
-      if (btnSms) btnSms.href = buildSmsLink(phone, confirmMsg);
-    }
-
-    function saveAdminOnly() {
+    function saveAdminAppointment(notifyChannel) {
       const name = document.getElementById('aName').value.trim();
       const phone = document.getElementById('aPhone').value.trim();
       const service = document.getElementById('aService').value;
@@ -954,12 +972,11 @@
       const source = document.getElementById('aSource').value.trim() || 'الاستقبال';
 
       if (!name || !phone || !date) {
-        alert('يرجى إدخال اسم المراجع ورقم هاتفه والتاريخ.');
+        alert('يرجى إدخال اسم المراجع ورقم هاتفه والتاريخ أولاً.');
         return;
       }
 
-      const list = getAppointments();
-      list.unshift({
+      const newAppt = {
         id: Date.now(),
         name: name,
         phone: phone,
@@ -967,8 +984,11 @@
         date: date,
         time: exactTime,
         source: source,
-        confirmed: false
-      });
+        confirmed: notifyChannel !== 'none'
+      };
+
+      const list = getAppointments();
+      list.unshift(newAppt);
       saveAppointments(list);
 
       document.getElementById('aName').value = '';
@@ -976,58 +996,34 @@
       document.getElementById('aSource').value = '';
       updateAdminSlotCounts();
       renderAppointments();
-      alert('تم حفظ الموعد في سجل العيادة بنجاح.');
-    }
 
-    function handleAdminSend(event, channel) {
-      const name = document.getElementById('aName').value.trim();
-      const phone = document.getElementById('aPhone').value.trim();
-      const service = document.getElementById('aService').value;
-      const date = document.getElementById('aDate').value;
-      const exactTime = document.getElementById('aExactTime').value;
-      const source = document.getElementById('aSource').value.trim() || 'الاستقبال';
-
-      if (!name || !phone || !date) {
-        event.preventDefault();
-        alert('يرجى إدخال اسم المراجع ورقم هاتفه والتاريخ أولاً.');
-        return false;
+      if (notifyChannel === 'whatsapp' || notifyChannel === 'sms') {
+        confirmStoredAppt(newAppt.id, notifyChannel);
+      } else {
+        alert('تم حفظ الموعد في سجل العيادة بنجاح.');
       }
-
-      syncAdminLinks();
-
-      const list = getAppointments();
-      list.unshift({
-        id: Date.now(),
-        name: name,
-        phone: phone,
-        service: service,
-        date: date,
-        time: exactTime,
-        source: source,
-        confirmed: true
-      });
-      saveAppointments(list);
-
-      setTimeout(function() {
-        document.getElementById('aName').value = '';
-        document.getElementById('aPhone').value = '';
-        document.getElementById('aSource').value = '';
-        updateAdminSlotCounts();
-        renderAppointments();
-      }, 300);
-
-      return true;
     }
 
-    function markConfirmed(apptId) {
+    function confirmStoredAppt(apptId, channel) {
       const list = getAppointments();
       const idx = list.findIndex(function(item) { return item.id === apptId; });
-      if (idx !== -1) {
-        list[idx].confirmed = true;
-        saveAppointments(list);
-        renderAppointments();
+      if (idx === -1) return;
+
+      const appt = list[idx];
+      appt.confirmed = true;
+      saveAppointments(list);
+      renderAppointments();
+
+      const confirmMsg =
+        'أهلاً بك أستاذ/ة ' + appt.name + ' في عيادة الدكتور مايكل جورج أصلان لطب الأسنان.\n' +
+        'تم تثبيت موعدك ليوم ' + appt.date + ' في تمام الساعة ' + appt.time + ' لإجراء (' + appt.service + ').\n' +
+        'ننتظركم بكل سرور.';
+
+      if (channel === 'whatsapp') {
+        launchWhatsApp(appt.phone, confirmMsg);
+      } else {
+        launchSms(appt.phone, confirmMsg);
       }
-      return true;
     }
 
     function updateApptTime(apptId, newTime) {
@@ -1082,14 +1078,6 @@
           ? '<span class="badge" style="background:#16a34a;">تم التأكيد ✅</span>'
           : '<span class="badge" style="background:#d97706;">بانتظار التأكيد ⏳</span>';
 
-        const confirmMsg =
-          'أهلاً بك أستاذ/ة ' + item.name + ' في عيادة الدكتور مايكل جورج أصلان لطب الأسنان.\n' +
-          'تم تثبيت موعدك ليوم ' + item.date + ' في تمام الساعة ' + item.time + ' لإجراء (' + item.service + ').\n' +
-          'ننتظركم بكل سرور.';
-
-        const waHref = buildWaLink(item.phone, confirmMsg);
-        const smsHref = buildSmsLink(item.phone, confirmMsg);
-
         div.innerHTML =
           '<div class="appt-header">' +
             '<span class="appt-name">' + item.name + '</span>' +
@@ -1107,8 +1095,8 @@
             '</select>' +
           '</div>' +
           '<div class="appt-actions">' +
-            '<a href="' + waHref + '" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" onclick="return markConfirmed(' + item.id + ')">✅ تأكيد واتساب</a>' +
-            '<a href="' + smsHref + '" class="btn btn-sms btn-sm" onclick="return markConfirmed(' + item.id + ')">✉️ تأكيد SMS</a>' +
+            '<button type="button" class="btn btn-whatsapp btn-sm" onclick="confirmStoredAppt(' + item.id + ', \'whatsapp\')">✅ تأكيد واتساب</button>' +
+            '<button type="button" class="btn btn-sms btn-sm" onclick="confirmStoredAppt(' + item.id + ', \'sms\')">✉️ تأكيد SMS</button>' +
             '<button type="button" class="btn btn-danger btn-sm" onclick="deleteAppointment(' + item.id + ')">🗑️ حذف</button>' +
           '</div>';
 
@@ -1225,7 +1213,6 @@
       loadSavedDoctorPhoto();
       const pDateInput = document.getElementById('pDate');
       if (pDateInput) pDateInput.value = getTodayDate();
-      syncBookingLinks();
       renderGallery();
 
       if ('serviceWorker' in navigator) {
@@ -1241,15 +1228,20 @@
       if (banner) banner.classList.add('show');
     });
 
-    const installBtn = document.getElementById('installBtn');
-    if (installBtn) {
-      installBtn.addEventListener('click', async function() {
-        if (!deferredPrompt) return;
+    async function triggerAndroidInstall() {
+      if (deferredPrompt) {
         deferredPrompt.prompt();
         await deferredPrompt.userChoice;
         deferredPrompt = null;
         document.getElementById('installBanner').classList.remove('show');
-      });
+      } else {
+        document.getElementById('androidModal').classList.add('show');
+      }
+    }
+
+    const installBtn = document.getElementById('installBtn');
+    if (installBtn) {
+      installBtn.addEventListener('click', triggerAndroidInstall);
     }
   </script>
 </body>
