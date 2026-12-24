@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mike-aslan-clinic-cache-v7';
+const CACHE_NAME = 'mike-aslan-clinic-cache-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
