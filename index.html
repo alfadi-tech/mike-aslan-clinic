@@ -86,29 +86,48 @@
       font-weight: 500;
     }
 
-    .install-banner {
-      display: none;
-      background: #fff;
-      margin: -16px 16px 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-      align-items: center;
-      justify-content: space-between;
+    .top-install-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      border: 1px solid var(--border);
+      margin: -18px 16px 14px;
       position: relative;
-      z-index: 10;
+      z-index: 15;
     }
 
-    .install-banner.show {
+    .top-install-btn {
       display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      transition: transform 0.1s;
+    }
+
+    .top-install-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-install-android {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-install-ios {
+      background: #0f172a;
+      color: #fde68a;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 12px 16px 16px;
     }
 
     .tab-section {
@@ -459,11 +478,16 @@
     <p>لطب وتجميل وزراعة الأسنان — حلب، العزيزية</p>
   </header>
 
-  <div id="installBanner" class="install-banner">
-    <div style="font-size:0.85rem; font-weight:600; color:var(--primary);">
-      📲 ثبّت تطبيق العيادة على هاتفك لسهولة الحجز
-    </div>
-    <button type="button" id="installBtn" class="btn btn-primary btn-sm">تثبيت</button>
+  <!-- أزرار التثبيت الدائمة في أعلى الصفحة -->
+  <div class="top-install-bar">
+    <button type="button" class="top-install-btn btn-install-android" onclick="triggerAndroidInstall()">
+      <span>🤖</span>
+      <span>تثبيت للأندرويد</span>
+    </button>
+    <button type="button" class="top-install-btn btn-install-ios" onclick="openIosModal()">
+      <span>🍎</span>
+      <span>تثبيت للآيفون</span>
+    </button>
   </div>
 
   <div class="container">
@@ -526,7 +550,6 @@
         <div class="btn-grid">
           <a href="tel:0999020579" class="btn btn-primary">📞 اتصال مباشر: 0999020579</a>
           <a href="tel:0968134368" class="btn btn-accent">📞 هاتف العيادة: 0968134368</a>
-          <button type="button" class="btn btn-sms" onclick="openIosModal()">🍎 طريقة التثبيت على الآيفون (iOS)</button>
         </div>
       </div>
     </section>
@@ -743,11 +766,24 @@
     </div>
   </div>
 
+  <!-- نافذة تعليمات الأندرويد -->
+  <div id="androidModal" class="modal-overlay" onclick="closeAndroidModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="color:var(--primary); margin-bottom:10px;">🤖 تثبيت التطبيق على الأندرويد</h3>
+      <ol style="padding-right:20px; font-size:0.92rem; margin-bottom:16px; line-height:1.8;">
+        <li>اضغط على <strong>الثلاث نقاط (⋮)</strong> في أعلى زاوية متصفح Chrome.</li>
+        <li>اختر <strong>«التثبيت وإنشاء اختصار»</strong> أو <strong>«تثبيت التطبيق» (Install app)</strong>.</li>
+        <li>اضغط <strong>«تثبيت» (Install)</strong>، وستُضاف أيقونة العيادة فوراً إلى شاشتك الرئيسية.</li>
+      </ol>
+      <button type="button" class="btn btn-primary" onclick="closeAndroidModal()">فهمت ذلك</button>
+    </div>
+  </div>
+
   <script>
     const ADMIN_PIN = '1001';
-    const STORAGE_APPTS = 'mike_clinic_appointments_v12';
-    const STORAGE_GALLERY = 'mike_clinic_gallery_v12';
-    const STORAGE_DOC_PHOTO = 'mike_clinic_doc_photo_v12';
+    const STORAGE_APPTS = 'mike_clinic_appointments_v13';
+    const STORAGE_GALLERY = 'mike_clinic_gallery_v13';
+    const STORAGE_DOC_PHOTO = 'mike_clinic_doc_photo_v13';
 
     const TIME_SLOTS = [
       '12:00 ظهراً',
@@ -809,6 +845,30 @@
 
     function closeIosModal() {
       document.getElementById('iosModal').classList.remove('show');
+    }
+
+    function openAndroidModal() {
+      document.getElementById('androidModal').classList.add('show');
+    }
+
+    function closeAndroidModal() {
+      document.getElementById('androidModal').classList.remove('show');
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function triggerAndroidInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        openAndroidModal();
+      }
     }
 
     function getAppointments() {
@@ -1238,25 +1298,6 @@
         navigator.serviceWorker.register('sw.js').catch(function() {});
       }
     });
-
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', function(e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      const banner = document.getElementById('installBanner');
-      if (banner) banner.classList.add('show');
-    });
-
-    const installBtn = document.getElementById('installBtn');
-    if (installBtn) {
-      installBtn.addEventListener('click', async function() {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        document.getElementById('installBanner').classList.remove('show');
-      });
-    }
   </script>
 </body>
 </html>
