@@ -893,7 +893,8 @@
 
     function buildWaLink(phone, text) {
       const waNum = formatSyrianPhoneForWa(phone);
-      return 'https://whatsapp.com' + waNum + '&text=' + encodeURIComponent(text);
+      return 'https://wa.me' + waNum + '?text=' + encodeURIComponent(text);
+
     }
 
     function buildSmsLink(phone, text) {
